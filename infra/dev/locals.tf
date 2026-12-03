@@ -40,24 +40,4 @@ locals {
   
   # rds_vpc_security_group_ids = [module.eks.cluster_security_group_id, module.bastion_sg.sg_id]
 
-  # ALB Target Groups
-  microservices = {
-    frontend = {
-      tg_name       = "${local.resource_name}-frontend-tg"
-      port          = 8080
-      health_path   = "/health"
-      path_patterns = ["/*"]
-      priority      = 100
-    }
-
-    # frontend = {
-    #   tg_name       = "${local.resource_name}-frontend-tg"
-    #   port          = 8080
-    #   health_path   = "/health"
-    #   path_patterns = ["/api*"]            # ["/api", "/api/*"]
-    #   priority      = 100
-    # }
-    
-  }
-
 } # locals
