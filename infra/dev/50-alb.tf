@@ -1,4 +1,6 @@
+# --------------------------------------------------------------------------- #
 # Security Group for ALB
+# --------------------------------------------------------------------------- #
 module "alb_sg" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/sg"
 
@@ -9,12 +11,16 @@ module "alb_sg" {
   common_tags    = local.common_tags
 }
 
+# --------------------------------------------------------------------------- #
 # Retrieve AWS-managed CloudFront prefix list
+# --------------------------------------------------------------------------- #
 data "aws_ec2_managed_prefix_list" "cloudfront" {
   name = "com.amazonaws.global.cloudfront.origin-facing"
 }
 
+# --------------------------------------------------------------------------- #
 # Allow HTTP traffic from CloudFront to Internal ALB
+# --------------------------------------------------------------------------- #
 resource "aws_security_group_rule" "cloudfront_to_alb" {
   description = "Allow HTTP traffic from CloudFront origin-facing servers to ALB"
 
@@ -27,7 +33,9 @@ resource "aws_security_group_rule" "cloudfront_to_alb" {
   prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront.id]
 }
 
+# --------------------------------------------------------------------------- #
 # Allow ALB traffic to frontend microservice in EKS (8080)
+# --------------------------------------------------------------------------- #
 resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
   description = "Allow ALB traffic to frontend microservice"
   # for_each = local.microservices
@@ -43,7 +51,9 @@ resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
   # description = "Allow ALB traffic to ${each.key} microservice"
 }
 
+# --------------------------------------------------------------------------- #
 # ALB Module Calling
+# --------------------------------------------------------------------------- #
 module "alb" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/alb"
 
