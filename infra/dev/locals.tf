@@ -46,9 +46,18 @@ locals {
       tg_name       = "${local.resource_name}-frontend-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api*"]
+      path_patterns = ["/*"]
       priority      = 100
     }
+
+    # frontend = {
+    #   tg_name       = "${local.resource_name}-frontend-tg"
+    #   port          = 8080
+    #   health_path   = "/health"
+    #   path_patterns = ["/api*"]            # ["/api", "/api/*"]
+    #   priority      = 100
+    # }
+    
   }
 
 } # locals
