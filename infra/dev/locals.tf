@@ -42,38 +42,13 @@ locals {
 
   # ALB Target Groups
   microservices = {
-    product = {
-      tg_name       = "${local.resource_name}-product-tg"
-      port          = 8001
+    frontend = {
+      tg_name       = "${local.resource_name}-frontend-tg"
+      port          = 8080
       health_path   = "/health"
-      path_patterns = ["/products*"]
+      path_patterns = ["/api*"]
       priority      = 100
     }
-
-    cart = {
-      tg_name       = "${local.resource_name}-cart-tg"
-      port          = 8002
-      health_path   = "/health"
-      path_patterns = ["/cart*"]
-      priority      = 200
-    }
-
-    user = {
-      tg_name       = "${local.resource_name}-user-tg"
-      port          = 8003
-      health_path   = "/health"
-      path_patterns = ["/user*"]
-      priority      = 300
-    }
-
-    order = {
-      tg_name       = "${local.resource_name}-order-tg"
-      port          = 8004
-      health_path   = "/health"
-      path_patterns = ["/order*"]
-      priority      = 400
-    }
-
   }
 
-}
+} # locals
