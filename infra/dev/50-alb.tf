@@ -58,7 +58,16 @@ module "alb" {
   listener_mode = "http"    # https, http_to_https
   # acm_certificate_arn = var.acm_certificate_arn
 
-  services = local.microservices
+  # services = local.microservices
+
+  services = {
+    frontend = {
+      tg_name       = "${local.resource_name}-frontend-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/*"]
+      priority      = 100
+    }
 
   project      = var.project
   env          = var.env
