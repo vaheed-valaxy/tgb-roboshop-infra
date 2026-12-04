@@ -1,3 +1,7 @@
+# terraform apply \
+#   -target=aws_cloudfront_vpc_origin.internal_alb \
+#   -target=aws_cloudfront_distribution.roboshop
+
 data "aws_cloudfront_cache_policy" "cachingOptmized" {
   name = "Managed-CachingOptimized"
 }
