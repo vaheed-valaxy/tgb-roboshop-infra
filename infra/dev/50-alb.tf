@@ -123,5 +123,5 @@ resource "aws_cloudfront_vpc_origin" "internal_alb" {
       Name = "roboshop-dev-internal-alb-vpc-origin"
     }
   )
-
+  depends_on = [module.alb]
 }
