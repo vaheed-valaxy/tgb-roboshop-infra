@@ -96,7 +96,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
     default_ttl            = 86400
     max_ttl                = 31536000
     compress               = true
-    viewer_protocol_policy = "redirect-to-https"      # "https-only"
+    viewer_protocol_policy = "redirect-to-https"                                       # "https-only"
     cache_policy_id = data.aws_cloudfront_cache_policy.cachingOptmized.id              # local.cachingOptmized
   }
 
@@ -115,11 +115,10 @@ resource "aws_cloudfront_distribution" "roboshop" {
     cache_policy_id = data.aws_cloudfront_cache_policy.cachingOptmized.id              # local.cachingOptmized
   }
 
-
   restrictions {
     geo_restriction {
       restriction_type = "none"
-      #locations        = ["US", "CA", "GB", "DE"]
+      # locations        = ["US", "CA", "GB", "DE"]
     }
   }
 
