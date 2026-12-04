@@ -78,6 +78,7 @@ module "alb" {
       path_patterns = ["/*"]
       priority      = 100
     }
+  }
 
   project      = var.project
   env          = var.env
