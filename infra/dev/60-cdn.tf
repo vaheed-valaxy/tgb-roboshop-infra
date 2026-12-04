@@ -57,7 +57,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
     domain_name = module.alb.alb_dns_name                                              # "${var.project}-${var.env}.${var.domain_name}"
     origin_id   = "${var.project}-${var.env}-internal-alb-origin"                      # roboshop-dev-internal-alb-origin
 
-  vpc_origin_config {
+    vpc_origin_config {
       vpc_origin_id = aws_cloudfront_vpc_origin.internal_alb.id                        # This sets VPC origin as origin to Cloudfront Distribution
     }
 
