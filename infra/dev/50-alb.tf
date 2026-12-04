@@ -34,7 +34,7 @@ resource "aws_security_group_rule" "cloudfront_to_alb" {
 }
 
 # --------------------------------------------------------------------------- #
-# Allow ALB traffic to frontend microservice in EKS (8080)
+# Allow ALB traffic to frontend microservice(nodegroup) in EKS (8080)
 # --------------------------------------------------------------------------- #
 resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
   description = "Allow ALB traffic to frontend microservice"
