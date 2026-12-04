@@ -19,7 +19,7 @@ data "aws_ec2_managed_prefix_list" "cloudfront" {
 }
 
 # =========================================================================== #
-# Allow HTTP traffic from CloudFront to Internal ALB
+# Allow HTTP traffic from CloudFront prefix list to Internal ALB
 # =========================================================================== #
 resource "aws_security_group_rule" "cloudfront_to_alb" {
   description = "Allow HTTP traffic from CloudFront origin-facing servers to ALB"
