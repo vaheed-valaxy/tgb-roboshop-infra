@@ -122,6 +122,10 @@ resource "aws_cloudfront_distribution" "roboshop" {
     }
   }
 
+  viewer_certificate {
+    cloudfront_default_certificate = true
+  }
+
   tags = merge(
      local.common_tags,
     {
