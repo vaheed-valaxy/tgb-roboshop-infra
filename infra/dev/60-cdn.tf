@@ -123,10 +123,10 @@ resource "aws_cloudfront_distribution" "roboshop" {
   }
 
   tags = merge(
+     local.common_tags,
     {
         Name = "${var.project}-${var.env}"
-    },
-    local.common_tags
+    }
   )
 
   # viewer_certificate {
