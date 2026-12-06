@@ -30,7 +30,7 @@ locals {
     "k8s.io/cluster-autoscaler/${local.eks_cluster_name}" = "owned"
   }
 
-  aws_secret_name = "/${var.project}/${var.env}/mysql-rabbitmq-credentials"      # /roboshop/dev/mysql-rabbitmq-credentials
+  aws_secret_name = "/${var.project}/${var.env}/secret-credentials"      # /roboshop/dev/secret-credentials
 
   # RDS Variables
   identifier                 = "${local.resource_name}-mysql"
