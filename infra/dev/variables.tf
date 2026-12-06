@@ -10,4 +10,5 @@ variable "public_key_name" {}
 # Secrets Manager
 variable "db_username" {}
 variable "db_password" {}
-variable "jwt_secret" {}
+variable "rabbitmq_username" {}
+variable "rabbitmq_password" {}
