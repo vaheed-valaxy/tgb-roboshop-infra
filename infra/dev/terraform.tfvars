@@ -7,4 +7,6 @@ public_key_name = "us-east-1"
 
 db_username = "roboshop"
 db_password = "roboshop123"
-jwt_secret  = "this-is-roboshop-jwt-secret-token-2026"
+
+rabbitmq_username = "roboshop"
+rabbitmq_password = "roboshop123"
