@@ -8,8 +8,22 @@ variable "ami_id" {}
 variable "public_key_name" {}
 
 # Secrets Manager
-variable "db_username" {}
-variable "db_password" {}
+variable "db_username" {
+  type      = string
+  sensitive = true
+}
 
-variable "rabbitmq_username" {}
-variable "rabbitmq_password" {}
+variable "db_password" {
+  type      = string
+  sensitive = true
+}
+
+variable "rabbitmq_username" {
+  type      = string
+  sensitive = true
+}
+
+variable "rabbitmq_password" {
+  type      = string
+  sensitive = true
+}
