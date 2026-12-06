@@ -4,7 +4,7 @@ module "secrets_manager" {
   project        = var.project                        # "roboshop"
   env            = var.env                            # "dev"
   
-  secret_name = local.aws_secret_name                 # /roboshop/dev/mysql-rabbitmq-credentials
+  secret_name = local.aws_secret_name                 # /roboshop/dev/secret-credentials
   
   secret_values = {
     db_username       = var.db_username
